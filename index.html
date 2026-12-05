@@ -11,7 +11,7 @@
       --bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#758096;
       --line:#e8edf4;--nav:#111c32;--nav2:#1b2944;--blue:#3568e8;
       --blue-soft:#edf2ff;--green:#15966a;--red:#d95362;
-      --shadow:0 8px 28px rgba(28,44,75,.06);--radius:16px;
+      --shadow:0 10px 30px rgba(28,44,75,.14),0 2px 6px rgba(28,44,75,.08);--radius:16px;
     }
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -49,12 +49,12 @@
     .section-head h2{font-size:16px;letter-spacing:-.3px;margin:0}
     .section-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
     .muted-link{font-size:11px;color:var(--blue);text-decoration:none;font-weight:650}
-    .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     .metric{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}
-    .metric-top{display:flex;justify-content:space-between;align-items:center}
+    .metric-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
     .metric-label{font-size:11px;color:var(--muted);font-weight:600}
-    .metric-icon{width:30px;height:30px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:14px}
-    .metric-value{font-size:clamp(15px,1.55vw,22px);font-weight:760;letter-spacing:-.8px;margin-top:14px;white-space:nowrap}
+    .metric-icon{width:30px;height:30px;border-radius:9px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:14px;flex:none}
+    .metric-value{font-size:clamp(17px,1.9vw,24px);font-weight:760;letter-spacing:-.8px;margin-top:14px;white-space:nowrap}
     .metric-note{font-size:10px;color:var(--muted);margin-top:6px}
     .positive{color:var(--green)}.negative{color:var(--red)}
     .content-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.85fr);gap:16px;margin-top:18px}
@@ -65,6 +65,7 @@
     .btn{border:0;border-radius:9px;padding:9px 13px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;cursor:pointer}
     .btn:hover{filter:brightness(.96)}
     .btn-light{background:#f0f4ff;color:var(--blue);border:1px solid #e2eaff}
+    .btn-danger{background:#fdeef0;color:var(--red);border:1px solid #f8d7db}
     .btn-sm{padding:6px 12px}
     .form-note{font-size:11px;color:var(--muted);margin:0 0 12px;line-height:1.5}
     .table-wrap{overflow-x:auto}
@@ -75,23 +76,60 @@
     .company{display:flex;align-items:center;gap:9px}
     .company-mark{width:28px;height:28px;border-radius:8px;background:#eef2f8;display:grid;place-items:center;font-size:10px;font-weight:800;color:#52627e}
     .sector-tag{background:#f3f5f9;border-radius:20px;padding:5px 8px;font-size:9px;color:#69758b}
-    .empty-row{text-align:center;padding:25px;color:var(--muted);white-space:normal}
+    .empty-row{text-align:center;padding:25px;color:var(--muted);white-space:normal;font-size:11px}
     .quick-note{background:#f7f9ff;border:1px dashed #d8e2ff;border-radius:12px;padding:15px;margin-top:14px;font-size:11px;color:#66738d;line-height:1.6}
     .charts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .chart-box{height:225px;position:relative}
     .chart-select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;color:#69758b;font-size:10px}
+    .donut-wrap{display:flex;align-items:center;gap:16px;height:225px}
+    .donut{position:relative;flex:1 1 55%;min-width:0;height:100%}
+    .legend{list-style:none;margin:0;padding:0 4px 0 0;flex:0 1 42%;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:9px}
+    .legend li{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#465168;min-width:0}
+    .legend .dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:2px}
+    .legend .lg-name{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+    .legend .lg-val{color:var(--muted);font-size:10px;flex:none;margin-top:1px}
+    .legend .lg-empty{color:var(--muted)}
     .form-panel{display:none;margin-top:16px}
     .form-panel.open{display:block}
     .form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
     .field label{display:block;font-size:10px;color:#68758b;font-weight:650;margin-bottom:6px}
     .field input,.field select{width:100%;border:1px solid #e1e7f0;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font-size:11px;outline:none}
     .field input:focus,.field select:focus{border-color:#8ba8ff;box-shadow:0 0 0 3px #edf2ff}
+    .field input[readonly]{background:#f7f9fc;color:#69758b}
     .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
     .form-msg{font-size:11px;color:var(--red);margin-top:12px;min-height:14px;font-weight:600}
     .storage-warn{display:none;background:#fff6e5;border:1px solid #ffe2a8;color:#8a5a00;border-radius:10px;padding:10px 12px;font-size:11px;margin-top:12px;line-height:1.5}
+    .records{margin-top:16px}
+    .rec-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+    .rec-tab{border:1px solid var(--line);background:#fff;color:#69758b;border-radius:9px;padding:7px 11px;font-size:11px;font-weight:650;cursor:pointer}
+    .rec-tab.active{background:var(--blue-soft);color:var(--blue);border-color:#d8e2ff}
+    .rec-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) auto auto;gap:10px 14px;align-items:center;padding:12px 4px;border-top:1px solid #f0f2f6;font-size:11px;color:#465168}
+    .rec-main{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+    .rec-meta{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+    .rec-amt{font-weight:700;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+    .rec-actions{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+    .rec-confirm{grid-column:1/-1;display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;color:var(--red);font-weight:650}
+    .goal-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+    .goal-ring{position:relative;width:132px;height:132px;flex:none}
+    .goal-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+    .goal-ring .rb{fill:none;stroke:#edf1f7;stroke-width:11}
+    .goal-ring .rf{fill:none;stroke:url(#goalGrad);stroke-width:11;stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:326.73;transition:stroke-dashoffset .5s ease}
+    .goal-ring.done .rf{stroke:var(--green)}
+    .goal-ring-text{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+    .goal-ring-text strong{font-size:22px;letter-spacing:-.6px}
+    .goal-ring-text span{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+    .goal-side{flex:1 1 220px;min-width:0}
+    .goal-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+    .goal-stat{background:#f7f9ff;border:1px solid #e7edff;border-radius:11px;padding:10px;min-width:0}
+    .goal-stat span{display:block;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+    .goal-stat strong{display:block;font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+    .goal-bar{height:10px;background:#edf1f7;border-radius:20px;overflow:hidden;margin-top:18px}
+    .goal-bar>div{height:100%;width:0;background:linear-gradient(90deg,#3568e8,#6e95ff);border-radius:20px;transition:width .4s}
+    .goal-bar.done>div{background:linear-gradient(90deg,#15966a,#38c795)}
+    .goal-msg{font-size:11px;color:#758096;margin-top:10px}
     .footer{text-align:center;color:#9aa3b3;font-size:10px;margin-top:28px}
-    @media(max-width:1050px){.app{grid-template-columns:205px 1fr}main{padding:25px 22px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics .metric:last-child{grid-column:1/-1}.metric-value{font-size:21px}.content-grid{grid-template-columns:1fr}}
-    @media(max-width:700px){.app{display:block}aside{padding:13px 14px;gap:12px}.brand{padding:0 4px}.side-bottom,.nav-label{display:none}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-icon{display:none}main{padding:21px 14px 35px}.topbar{margin-bottom:18px}h1{font-size:21px}.date-pill{display:none}.profile-strip{padding:14px}.metrics{gap:9px}.metric{padding:14px}.metric-value{font-size:17px}.charts-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-box{height:205px}}
+    @media(max-width:1050px){.app{grid-template-columns:205px 1fr}main{padding:25px 22px}.metrics{grid-template-columns:repeat(2,1fr)}.metric-value{font-size:21px}.content-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.app{display:block}aside{padding:13px 14px;gap:12px}.brand{padding:0 4px}.side-bottom,.nav-label{display:none}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap;padding:9px 11px;font-size:11px}.nav-icon{display:none}main{padding:21px 14px 35px}.topbar{margin-bottom:18px}h1{font-size:21px}.date-pill{display:none}.profile-strip{padding:14px}.metrics{gap:9px}.metric{padding:14px}.metric-value{font-size:17px}.charts-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-box{height:205px}.donut-wrap{flex-direction:column;align-items:stretch;height:auto}.donut{flex:none;height:190px}.legend{flex:none;max-height:150px}.rec-row{grid-template-columns:minmax(0,1fr) auto}.rec-main{grid-column:1;grid-row:1}.rec-amt{grid-column:2;grid-row:1}.rec-meta{grid-column:1/-1;grid-row:2}.rec-actions{grid-column:1/-1;grid-row:3;justify-content:flex-start}.rec-confirm{justify-content:flex-start}.goal-wrap{justify-content:center}}
   </style>
 </head>
 <body>
@@ -130,7 +168,8 @@
     <section id="overview">
       <div class="section-head"><div><h2>Investment Overview</h2><p>A quick summary of your portfolio</p></div></div>
       <div class="metrics">
-        <article class="metric"><div class="metric-top"><span class="metric-label">Total Investment</span><span class="metric-icon">↗</span></div><div class="metric-value" id="totalInvestment">Rs. 0.00</div><div class="metric-note">Total amount invested</div></article>
+        <article class="metric"><div class="metric-top"><span class="metric-label">Total Cash Brought In (CSE)</span><span class="metric-icon">⇩</span></div><div class="metric-value" id="totalCash">Rs. 0.00</div><div class="metric-note">Money you brought in to the market</div></article>
+        <article class="metric"><div class="metric-top"><span class="metric-label">Total Investment</span><span class="metric-icon">↗</span></div><div class="metric-value" id="totalInvestment">Rs. 0.00</div><div class="metric-note">Invested in shares you hold</div></article>
         <article class="metric"><div class="metric-top"><span class="metric-label">Total Earn</span><span class="metric-icon">⌁</span></div><div class="metric-value" id="totalEarn">Rs. 0.00</div><div class="metric-note">Profits + dividends</div></article>
         <article class="metric"><div class="metric-top"><span class="metric-label">Total Loss</span><span class="metric-icon">↘</span></div><div class="metric-value" id="totalLoss">Rs. 0.00</div><div class="metric-note">Losses from sold shares</div></article>
         <article class="metric"><div class="metric-top"><span class="metric-label">Total Dividend Earned</span><span class="metric-icon">＄</span></div><div class="metric-value" id="totalDividend">Rs. 0.00</div><div class="metric-note">Dividends received</div></article>
@@ -139,30 +178,33 @@
     </section>
 
     <section id="holdings">
-      <div class="section-head"><div><h2>My Holdings</h2><p>Your investments, organized in one place</p></div><div class="head-actions"><button class="btn" id="toggleForm">＋ Add Holding</button><button class="btn btn-light" id="toggleEarn">＋ Add Dividend</button></div></div>
+      <div class="section-head"><div><h2>My Holdings</h2><p>Your investments, organized in one place</p></div><div class="head-actions"><button class="btn" id="toggleForm">＋ Add Holding</button><button class="btn btn-light" id="toggleEarn">＋ Add Dividend</button><button class="btn btn-light" id="toggleCash">＋ Add Cash</button></div></div>
       <div class="panel">
         <div class="panel-head"><div><div class="panel-title">Portfolio holdings</div><div class="panel-sub">Company, sector, share quantity and invested amount</div></div><span class="muted-link" id="holdingCount">0 companies</span></div>
-        <div class="storage-warn" id="storageWarn">Your browser is blocking storage, so holdings will disappear when you refresh. Open this file in Chrome, Edge, Firefox or Safari (not inside a file viewer or private window) to keep your data.</div>
+        <div class="storage-warn" id="storageWarn">Your browser is blocking storage, so your data will disappear when you refresh. Open this file in Chrome, Edge, Firefox or Safari (not inside a file viewer or private window) to keep your data.</div>
         <div class="table-wrap">
           <table><thead><tr><th>Company</th><th>Sector</th><th>Total Shares</th><th>Total Invested</th><th>Action</th></tr></thead>
           <tbody id="holdingsBody"><tr><td class="empty-row" colspan="5">No holdings added yet. Select “Add Holding” to enter your first investment.</td></tr></tbody></table>
         </div>
       </div>
+
       <div class="panel form-panel" id="holdingForm">
-        <div class="panel-head"><div><div class="panel-title">Add a holding</div><div class="panel-sub">Enter each purchase. Purchases of the same company are added together in your holdings.</div></div></div>
+        <div class="panel-head"><div><div class="panel-title" id="holdingTitle">Add a holding</div><div class="panel-sub">Enter each purchase. Purchases of the same company are added together in your holdings.</div></div></div>
         <form id="addHoldingForm" novalidate>
           <div class="form-grid">
             <div class="field"><label for="company">Company name / code</label><input id="company" required placeholder="e.g. JINS.N"/></div>
             <div class="field"><label for="sector">Sector</label><select id="sector" required><option value="">Select sector</option><option>Energy</option><option>Materials</option><option>Capital Goods</option><option>Commercial &amp; Professional Services</option><option>Transportation</option><option>Automobiles &amp; Components</option><option>Consumer Durables &amp; Apparel</option><option>Consumer Services</option><option>Retailing</option><option>Food &amp; Staples Retailing</option><option>Food, Beverage &amp; Tobacco</option><option>Household &amp; Personal Products</option><option>Health Care Equipment &amp; Services</option><option>Banks</option><option>Diversified Financials</option><option>Insurance</option><option>Software &amp; Services</option><option>Telecommunication Services</option><option>Utilities</option><option>Real Estate Management &amp; Development</option></select></div>
             <div class="field"><label for="shares">Total shares</label><input id="shares" type="number" min="0" step="any" required placeholder="e.g. 2500"/></div>
             <div class="field"><label for="invested">Total invested (Rs.)</label><input id="invested" type="number" min="0" step="any" required placeholder="e.g. 100000"/></div>
+            <div class="field"><label for="year">Investment year</label><input id="year" type="number" min="2000" max="2100" required/></div>
           </div>
           <div class="form-msg" id="formMsg" role="alert"></div>
-          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelForm">Cancel</button><button class="btn" type="submit">Save Holding</button></div>
+          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelForm">Cancel</button><button class="btn" type="submit" id="holdingSubmit">Save Holding</button></div>
         </form>
       </div>
+
       <div class="panel form-panel" id="earnForm">
-        <div class="panel-head"><div><div class="panel-title">Add dividend</div><div class="panel-sub">Record a dividend you received from a company</div></div></div>
+        <div class="panel-head"><div><div class="panel-title" id="earnTitle">Add dividend</div><div class="panel-sub">Record a dividend you received from a company</div></div></div>
         <form id="addEarnForm" novalidate>
           <div class="form-grid">
             <div class="field"><label for="earnCompany">Company name / code</label><input id="earnCompany" required placeholder="e.g. JKH.N"/></div>
@@ -170,40 +212,73 @@
             <div class="field"><label for="earnYear">Year</label><input id="earnYear" type="number" min="2000" max="2100" required/></div>
           </div>
           <div class="form-msg" id="earnMsg" role="alert"></div>
-          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelEarn">Cancel</button><button class="btn" type="submit">Save Dividend</button></div>
+          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelEarn">Cancel</button><button class="btn" type="submit" id="earnSubmit">Save Dividend</button></div>
         </form>
       </div>
+
       <div class="panel form-panel" id="sellForm">
-        <div class="panel-head"><div><div class="panel-title">Sell shares</div><div class="panel-sub">Your holding is reduced and the profit or loss is added to Total Earn or Total Loss</div></div></div>
+        <div class="panel-head"><div><div class="panel-title" id="sellTitle">Sell shares</div><div class="panel-sub">Your holding is reduced and the profit or loss is added to Total Earn or Total Loss</div></div></div>
         <form id="sellFormEl" novalidate>
           <div class="form-note" id="sellInfo"></div>
           <div class="form-grid">
             <div class="field"><label for="sellCompany">Company</label><input id="sellCompany" readonly/></div>
             <div class="field"><label for="sellShares">Shares sold</label><input id="sellShares" type="number" min="0" step="any" required placeholder="e.g. 50"/></div>
             <div class="field"><label for="sellReceived">Total amount received (Rs.)</label><input id="sellReceived" type="number" min="0" step="any" required placeholder="e.g. 800"/></div>
+            <div class="field"><label for="sellYear">Year</label><input id="sellYear" type="number" min="2000" max="2100" required/></div>
           </div>
           <div class="form-msg" id="sellMsg" role="alert"></div>
-          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelSell">Cancel</button><button class="btn" type="submit">Confirm Sale</button></div>
+          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelSell">Cancel</button><button class="btn" type="submit" id="sellSubmit">Confirm Sale</button></div>
         </form>
+      </div>
+
+      <div class="panel form-panel" id="cashForm">
+        <div class="panel-head"><div><div class="panel-title" id="cashTitle">Add cash</div><div class="panel-sub">Record money you brought in to your CSE account</div></div></div>
+        <form id="cashFormEl" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="cashAmount">Cash brought in (Rs.)</label><input id="cashAmount" type="number" min="0" step="any" required placeholder="e.g. 1000"/></div>
+            <div class="field"><label for="cashYear">Year</label><input id="cashYear" type="number" min="2000" max="2100" required/></div>
+          </div>
+          <div class="form-msg" id="cashMsg" role="alert"></div>
+          <div class="form-actions"><button type="button" class="btn btn-light" id="cancelCash">Cancel</button><button class="btn" type="submit" id="cashSubmit">Save Cash</button></div>
+        </form>
+      </div>
+
+      <div class="panel records" id="recordsPanel">
+        <div class="panel-head"><div><div class="panel-title">Records</div><div class="panel-sub">Every purchase, sale, dividend and cash entry. Edit or delete anything entered by mistake.</div></div></div>
+        <div class="rec-tabs" id="recTabs"></div>
+        <div class="form-msg" id="recMsg" role="alert"></div>
+        <div id="recList"></div>
       </div>
     </section>
 
     <section id="charts">
       <div class="section-head"><div><h2>Charts & Insights</h2><p>Visual summaries update when you add or edit your portfolio data</p></div></div>
       <div class="charts-grid">
-        <div class="panel"><div class="panel-head"><div><div class="panel-title">Sector Allocation</div><div class="panel-sub">Investment distribution by sector</div></div></div><div class="chart-box"><canvas id="sectorChart"></canvas></div></div>
-        <div class="panel"><div class="panel-head"><div><div class="panel-title">Annual Dividend Income</div><div class="panel-sub">Dividend income by investment year</div></div></div><div class="chart-box"><canvas id="dividendChart"></canvas></div></div>
-        <div class="panel"><div class="panel-head"><div><div class="panel-title">Annual Profit / Loss</div><div class="panel-sub">Profit or loss recorded by year</div></div></div><div class="chart-box"><canvas id="profitChart"></canvas></div></div>
-        <div class="panel"><div class="panel-head"><div><div class="panel-title">Investment Breakdown</div><div class="panel-sub">How your total investment is distributed across companies</div></div></div><div class="chart-box"><canvas id="companyBreakdownChart"></canvas></div></div>
+        <div class="panel"><div class="panel-head"><div><div class="panel-title">Sector Allocation</div><div class="panel-sub">Investment distribution by sector</div></div></div><div class="donut-wrap"><div class="donut"><canvas id="sectorChart"></canvas></div><ul class="legend" id="sectorLegend"></ul></div></div>
+        <div class="panel"><div class="panel-head"><div><div class="panel-title">Annual Dividend Income</div><div class="panel-sub">Dividend income by year</div></div></div><div class="chart-box"><canvas id="dividendChart"></canvas></div></div>
+        <div class="panel"><div class="panel-head"><div><div class="panel-title">Annual Profit / Loss</div><div class="panel-sub">Profit or loss from sold shares by year</div></div></div><div class="chart-box"><canvas id="profitChart"></canvas></div></div>
+        <div class="panel"><div class="panel-head"><div><div class="panel-title">Investment Breakdown</div><div class="panel-sub">How your total investment is distributed across companies</div></div></div><div class="donut-wrap"><div class="donut"><canvas id="companyBreakdownChart"></canvas></div><ul class="legend" id="companyLegend"></ul></div></div>
         <div class="panel"><div class="panel-head"><div><div class="panel-title">Yearly Investment Comparison</div><div class="panel-sub">Compare the amount invested in each year</div></div></div><div class="chart-box"><canvas id="yearlyInvestmentChart"></canvas></div></div>
       </div>
       <div class="content-grid" style="margin-top:16px">
         <div class="panel">
           <div class="panel-head"><div><div class="panel-title">Investment Goal</div><div class="panel-sub">Set a target and follow your progress</div></div></div>
-          <div class="field"><label for="goalAmount">Your investment target (Rs.)</label><input id="goalAmount" type="number" min="1" step="any" placeholder="e.g. 1000000"/></div>
-          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:11px"><span style="color:#758096">Progress based on total invested</span><strong id="goalProgressText">Set a goal to begin</strong></div>
-          <div style="height:9px;background:#edf1f7;border-radius:20px;overflow:hidden;margin-top:9px"><div id="goalProgressBar" style="height:100%;width:0;background:#3568e8;border-radius:20px;transition:width .25s"></div></div>
-          <div id="goalRemaining" style="font-size:10px;color:#758096;margin-top:8px">Your progress will appear here.</div>
+          <div class="goal-wrap">
+            <div class="goal-ring" id="goalRing">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="goalGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3568e8"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="goalRingFg" cx="60" cy="60" r="52"/></svg>
+              <div class="goal-ring-text"><strong id="goalProgressText">0%</strong><span>of target</span></div>
+            </div>
+            <div class="goal-side">
+              <div class="field"><label for="goalAmount">Your investment target (Rs.)</label><input id="goalAmount" type="number" min="1" step="any" placeholder="e.g. 1000000"/></div>
+              <div class="goal-stats">
+                <div class="goal-stat"><span>Invested</span><strong id="goalInvested">Rs. 0.00</strong></div>
+                <div class="goal-stat"><span>Target</span><strong id="goalTarget">—</strong></div>
+                <div class="goal-stat"><span>Remaining</span><strong id="goalLeft">—</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="goal-bar" id="goalBar"><div id="goalProgressBar"></div></div>
+          <div class="goal-msg" id="goalRemaining">Enter a target to see your progress.</div>
         </div>
         <div class="panel">
           <div class="panel-head"><div><div class="panel-title">Portfolio Report</div><div class="panel-sub">Create a simple PDF summary of your portfolio</div></div></div>
@@ -220,10 +295,15 @@
 <script>
   const money = n => 'Rs. ' + Number(n || 0).toLocaleString('en-LK',{minimumFractionDigits:2,maximumFractionDigits:2});
   const currentYear = new Date().getFullYear();
-  document.getElementById('today').textContent = new Date().toLocaleDateString('en-LK',{day:'numeric',month:'short',year:'numeric'});
-  document.getElementById('earnYear').value = currentYear;
+  const round2 = x => Math.round(x*100)/100;
+  const r6 = x => Math.round(x*1e6)/1e6;
+  const num = x => Number(x) || 0;
+  const yr = x => Number(x) || currentYear;
+  const $ = id => document.getElementById(id);
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  $('today').textContent = new Date().toLocaleDateString('en-LK',{day:'numeric',month:'short',year:'numeric'});
 
-  // Preview-only data. Supabase authentication/database will replace local browser storage later.
+  // ===== storage (preview only: Supabase will replace local browser storage later) =====
   function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function storeSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
   function loadList(key){
@@ -232,75 +312,132 @@
       return Array.isArray(raw) ? raw.filter(x=>x && typeof x==='object') : [];
     }catch(e){ return []; }
   }
-  // holdings = shares you currently hold; earnings = profit/loss from sales + dividends
-  let earnings = loadList('equityview_earnings').map(e=>({
-    company:String(e.company||'').trim(),
-    profit:Number(e.profit)||0,
-    dividend:Number(e.dividend)||0,
-    year:Number(e.year)||currentYear
-  })).filter(e=>e.company);
-  let migrated = false;
-  let holdings = loadList('equityview_holdings').map(h=>({
-    company:String(h.company||'').trim(),
-    sector:String(h.sector||''),
-    shares:Number(h.shares)||0,
-    invested:Number(h.invested)||0,
-    year:Number(h.year)||currentYear,
-    _profit:Number(h.profit)||0,
-    _dividend:Number(h.dividend)||0
-  })).filter(h=>h.company).map(h=>{
-    // older saved holdings carried profit/dividend: move them into earnings so nothing is lost
-    if(h._profit || h._dividend){ earnings.push({company:h.company,profit:h._profit,dividend:h._dividend,year:h.year}); migrated = true; }
-    return {company:h.company,sector:h.sector,shares:h.shares,invested:h.invested,year:h.year};
-  });
-  let charts = {};
 
-  function save(){
-    const a = storeSet('equityview_holdings', JSON.stringify(holdings));
-    const b = storeSet('equityview_earnings', JSON.stringify(earnings));
-    return a && b;
+  // ===== data: purchases, sales, dividends, cash. Holdings are always worked out from purchases minus sales =====
+  let nextSeq = 1;
+  function nextId(){ return nextSeq++; }
+  function sanitize(d){
+    const used = new Set(); let max = 0; const pending = [];
+    const take = (x,obj)=>{ const n=Number(x.id); if(Number.isFinite(n)&&n>0&&!used.has(n)){ used.add(n); obj.id=n; max=Math.max(max,n); } else pending.push(obj); return obj; };
+    const arr = k => Array.isArray(d && d[k]) ? d[k].filter(x=>x && typeof x==='object') : [];
+    const out = {
+      purchases: arr('purchases').map(x=>take(x,{company:String(x.company||'').trim(),sector:String(x.sector||''),shares:num(x.shares),invested:num(x.invested),year:yr(x.year)})).filter(x=>x.company),
+      sales: arr('sales').map(x=>take(x, x.legacy ? {company:String(x.company||'').trim(),legacy:true,profit:num(x.profit),year:yr(x.year)} : {company:String(x.company||'').trim(),shares:num(x.shares),received:num(x.received),year:yr(x.year)})).filter(x=>x.company && (x.legacy ? x.profit!==0 : x.shares>0)),
+      dividends: arr('dividends').map(x=>take(x,{company:String(x.company||'').trim(),amount:num(x.amount),year:yr(x.year)})).filter(x=>x.company && x.amount>0),
+      cash: arr('cash').map(x=>take(x,{amount:num(x.amount),year:yr(x.year)})).filter(x=>x.amount>0)
+    };
+    pending.forEach(o=>{ o.id = ++max; });
+    nextSeq = max + 1;
+    return out;
   }
-  if(migrated) save();
-
-  // One row per company: purchases of the same company are added together
-  function groupHoldings(){
-    const map = new Map();
-    holdings.forEach(h=>{
-      const k = h.company.toLowerCase();
-      if(!map.has(k)) map.set(k,{company:h.company,sector:h.sector,shares:0,invested:0});
-      const g = map.get(k); g.shares += Number(h.shares); g.invested += Number(h.invested);
+  // older versions of this page stored holdings + earnings: bring that data across so nothing is lost
+  function migrateLegacy(){
+    const d = {purchases:[],sales:[],dividends:[],cash:[]}; let s = 1;
+    const addExtra = (company,profit,dividend,year)=>{
+      if(num(profit)) d.sales.push({id:s++,company,legacy:true,profit:num(profit),year:yr(year)});
+      if(num(dividend)>0) d.dividends.push({id:s++,company,amount:num(dividend),year:yr(year)});
+    };
+    loadList('equityview_holdings').forEach(h=>{
+      const company = String(h.company||'').trim(); if(!company) return;
+      d.purchases.push({id:s++,company,sector:String(h.sector||''),shares:num(h.shares),invested:num(h.invested),year:yr(h.year)});
+      addExtra(company,h.profit,h.dividend,h.year);
     });
-    return [...map.values()];
+    loadList('equityview_earnings').forEach(e=>{
+      const company = String(e.company||'').trim(); if(!company) return;
+      addExtra(company,e.profit,e.dividend,e.year);
+    });
+    return sanitize(d);
   }
-  function companyCount(){ return groupHoldings().length; }
-  function getTotals(){
-    const invested = holdings.reduce((s,h)=>s+Number(h.invested),0);
-    const profits = earnings.reduce((s,e)=>s+(e.profit>0?e.profit:0),0);
-    const loss = earnings.reduce((s,e)=>s+(e.profit<0?-e.profit:0),0);
-    const dividends = earnings.reduce((s,e)=>s+Number(e.dividend),0);
-    return {invested, earn:profits+dividends, loss, dividends};
+  function loadData(){
+    const raw = storeGet('equityview_v2');
+    if(raw){ try{ return sanitize(JSON.parse(raw)); }catch(e){} }
+    return migrateLegacy();
   }
-  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  let data = loadData();
+  function save(){ return storeSet('equityview_v2', JSON.stringify(data)); }
+  if(!storeGet('equityview_v2') && (data.purchases.length||data.sales.length||data.dividends.length||data.cash.length)) save();
 
+  // Average-cost method, in the order entries were made. Also detects sales that would not have enough shares.
+  function compute(purchases,sales){
+    const co = new Map(), results = new Map(); let error = null;
+    const ev = [];
+    purchases.forEach(p=>ev.push({t:'p',r:p}));
+    sales.forEach(s=>{ if(!s.legacy) ev.push({t:'s',r:s}); });
+    ev.sort((a,b)=>a.r.id-b.r.id);
+    for(const e of ev){
+      const k = e.r.company.toLowerCase();
+      let c = co.get(k);
+      if(e.t==='p'){
+        if(!c){ c = {company:e.r.company,sector:e.r.sector,shares:0,cost:0}; co.set(k,c); }
+        if(!c.sector) c.sector = e.r.sector;
+        c.shares += e.r.shares; c.cost += e.r.invested;
+      }else{
+        if(!c || e.r.shares > c.shares+1e-9){ error = error || {company:e.r.company}; results.set(e.r.id,{cost:0,profit:0}); continue; }
+        const full = e.r.shares >= c.shares-1e-9;
+        const costSold = full ? c.cost : c.cost*(e.r.shares/c.shares);
+        results.set(e.r.id,{cost:costSold,profit:round2(e.r.received-costSold)});
+        c.shares = full ? 0 : c.shares-e.r.shares; c.cost = full ? 0 : c.cost-costSold;
+      }
+    }
+    const groups = [...co.values()].filter(c=>c.shares>1e-9||c.cost>1e-9).map(c=>({company:c.company,sector:c.sector,shares:r6(c.shares),invested:r6(c.cost)}));
+    return {groups,results,error};
+  }
+  const view = () => compute(data.purchases,data.sales);
+  const saleProfit = (s,v) => s.legacy ? s.profit : (v.results.get(s.id)||{profit:0}).profit;
+  function getTotals(v){
+    const cash = data.cash.reduce((s,c)=>s+c.amount,0);
+    const invested = v.groups.reduce((s,g)=>s+g.invested,0);
+    let profits = 0, loss = 0;
+    data.sales.forEach(s=>{ const p = saleProfit(s,v); if(p>0) profits+=p; else if(p<0) loss+=-p; });
+    const dividends = data.dividends.reduce((s,d)=>s+d.amount,0);
+    return {cash,invested,earn:profits+dividends,loss,dividends};
+  }
+
+  // ===== colours + legends =====
+  const sectorColors = {
+    'Energy':'#e76f51','Materials':'#2a9d8f','Capital Goods':'#457b9d','Commercial & Professional Services':'#8d6e63',
+    'Transportation':'#f4a261','Automobiles & Components':'#6d597a','Consumer Durables & Apparel':'#e9c46a','Consumer Services':'#577590',
+    'Retailing':'#f28482','Food & Staples Retailing':'#90be6d','Food, Beverage & Tobacco':'#bc6c25','Household & Personal Products':'#43aa8b',
+    'Health Care Equipment & Services':'#7b2cbf','Banks':'#3a86ff','Diversified Financials':'#ff006e','Insurance':'#588157',
+    'Software & Services':'#8338ec','Telecommunication Services':'#00b4d8','Utilities':'#6c757d','Real Estate Management & Development':'#c77dff'
+  };
+  const palette = ['#3568e8','#24a47a','#f0ad4e','#8b70d6','#e16d83','#55a9c7','#9aa7ba','#d17a3c','#6477c8'];
+  function sectorItems(v){
+    const m = {}; v.groups.forEach(g=>{ const k=g.sector||'Other'; m[k]=(m[k]||0)+g.invested; });
+    return Object.keys(m).map(k=>({name:k,value:m[k],color:sectorColors[k]||'#7f8da5'}));
+  }
+  function companyItems(v){ return v.groups.map((g,i)=>({name:g.company,value:g.invested,color:palette[i%palette.length]})); }
+  function renderLegend(id,items){
+    const total = items.reduce((s,i)=>s+i.value,0);
+    $(id).innerHTML = items.length
+      ? items.map(i=>`<li title="${escapeHtml(i.name)}"><span class="dot" style="background:${i.color}"></span><span class="lg-name">${escapeHtml(i.name)}</span><span class="lg-val">${total>0?(i.value/total*100).toFixed(1)+'%':''}</span></li>`).join('')
+      : '<li class="lg-empty">No data yet</li>';
+  }
+
+  // ===== render =====
+  let charts = {};
   function render(){
-    const t = getTotals();
-    const groups = groupHoldings();
-    document.getElementById('totalInvestment').textContent = money(t.invested);
-    const earnEl = document.getElementById('totalEarn'); earnEl.textContent = money(t.earn); earnEl.className = 'metric-value ' + (t.earn>0?'positive':'');
-    const lossEl = document.getElementById('totalLoss'); lossEl.textContent = money(t.loss); lossEl.className = 'metric-value ' + (t.loss>0?'negative':'');
-    document.getElementById('totalDividend').textContent = money(t.dividends);
-    document.getElementById('totalCompanies').textContent = groups.length;
-    document.getElementById('holdingCount').textContent = groups.length + (groups.length===1?' company':' companies');
-    const body = document.getElementById('holdingsBody');
-    if(!groups.length){body.innerHTML='<tr><td class="empty-row" colspan="5">No holdings added yet. Select “Add Holding” to enter your first investment.</td></tr>';}
-    else body.innerHTML = groups.map(g=>`<tr>
+    const v = view(), t = getTotals(v);
+    $('totalCash').textContent = money(t.cash);
+    $('totalInvestment').textContent = money(t.invested);
+    const earnEl = $('totalEarn'); earnEl.textContent = money(t.earn); earnEl.className = 'metric-value ' + (t.earn>0?'positive':'');
+    const lossEl = $('totalLoss'); lossEl.textContent = money(t.loss); lossEl.className = 'metric-value ' + (t.loss>0?'negative':'');
+    $('totalDividend').textContent = money(t.dividends);
+    $('totalCompanies').textContent = v.groups.length;
+    $('holdingCount').textContent = v.groups.length + (v.groups.length===1?' company':' companies');
+    const body = $('holdingsBody');
+    if(!v.groups.length){ body.innerHTML = '<tr><td class="empty-row" colspan="5">No holdings added yet. Select “Add Holding” to enter your first investment.</td></tr>'; }
+    else body.innerHTML = v.groups.map(g=>`<tr>
       <td><div class="company"><span class="company-mark">${escapeHtml(g.company.slice(0,2).toUpperCase())}</span>${escapeHtml(g.company)}</div></td>
       <td><span class="sector-tag">${escapeHtml(g.sector)}</span></td>
       <td>${Number(g.shares).toLocaleString('en-LK')}</td><td>${money(g.invested)}</td>
       <td><button type="button" class="btn btn-light btn-sm sell-btn" data-company="${escapeHtml(g.company)}">Sell</button></td>
     </tr>`).join('');
-    try{ updateCharts(); }catch(e){ console.error('Chart update failed:',e); }
-    updateGoal();
+    renderLegend('sectorLegend',sectorItems(v));
+    renderLegend('companyLegend',companyItems(v));
+    renderRecords(v);
+    try{ updateCharts(v); }catch(e){ console.error('Chart update failed:',e); }
+    updateGoal(v);
     fitMetrics();
   }
   // Shrink a card value only when it would not fit its card (large amounts on narrow screens)
@@ -313,232 +450,359 @@
   }
   window.addEventListener('resize',fitMetrics);
 
+  // ===== charts =====
   const common = {responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{usePointStyle:true,boxWidth:7,padding:16,font:{size:10}}}}};
-  function makeChart(id,type,data,options={}){
+  function makeChart(id,type,d,options={}){
     if(charts[id]){ charts[id].destroy(); delete charts[id]; }
-    charts[id]=new Chart(document.getElementById(id),{type,data,options:{...common,...options}});
+    charts[id] = new Chart($(id),{type,data:d,options:{...common,...options}});
   }
-  function updateCharts(){
-    if(typeof Chart==='undefined') return; // Chart.js not loaded (offline/blocked): tables and cards still work
-    const groups = groupHoldings();
-    const sector={}; groups.forEach(g=>sector[g.sector]=(sector[g.sector]||0)+Number(g.invested));
-    const sectorColors = {
-      'Energy':'#e76f51',
-      'Materials':'#2a9d8f',
-      'Capital Goods':'#457b9d',
-      'Commercial & Professional Services':'#8d6e63',
-      'Transportation':'#f4a261',
-      'Automobiles & Components':'#6d597a',
-      'Consumer Durables & Apparel':'#e9c46a',
-      'Consumer Services':'#577590',
-      'Retailing':'#f28482',
-      'Food & Staples Retailing':'#90be6d',
-      'Food, Beverage & Tobacco':'#bc6c25',
-      'Household & Personal Products':'#43aa8b',
-      'Health Care Equipment & Services':'#7b2cbf',
-      'Banks':'#3a86ff',
-      'Diversified Financials':'#ff006e',
-      'Insurance':'#588157',
-      'Software & Services':'#8338ec',
-      'Telecommunication Services':'#00b4d8',
-      'Utilities':'#6c757d',
-      'Real Estate Management & Development':'#c77dff'
-    };
-    const sectorLabels = Object.keys(sector);
+  function sumByYear(list,valueOf){
+    const m = {}; list.forEach(x=>{ const k=String(x.year); m[k]=(m[k]||0)+valueOf(x); });
+    const years = Object.keys(m).sort((a,b)=>Number(a)-Number(b));
+    return {years,values:years.map(y=>m[y])};
+  }
+  function updateCharts(v){
+    v = v || view();
+    if(typeof Chart==='undefined') return; // Chart.js not loaded (offline/blocked): cards, tables and legends still work
+    const noLegend = {legend:{display:false}};
+    const sec = sectorItems(v);
     makeChart('sectorChart','doughnut',{
-      labels:sectorLabels.length?sectorLabels:['No data'],
-      datasets:[{
-        data:Object.values(sector).length?Object.values(sector):[1],
-        backgroundColor:sectorLabels.length?sectorLabels.map(name=>sectorColors[name]||'#7f8da5'):['#dce2ec'],
-        borderWidth:0,hoverOffset:5
-      }]
-    },{cutout:'70%'});
+      labels:sec.length?sec.map(i=>i.name):['No data'],
+      datasets:[{data:sec.length?sec.map(i=>i.value):[1],backgroundColor:sec.length?sec.map(i=>i.color):['#dce2ec'],borderWidth:0,hoverOffset:5}]
+    },{cutout:'70%',plugins:noLegend});
 
-    // Dividend and profit/loss charts come from the earn / loss entries
-    const years=[...new Set(earnings.map(e=>String(e.year)))].sort();
-    const labels=years.length?years:['No data'];
-    const div=years.map(y=>earnings.filter(e=>String(e.year)===y).reduce((s,e)=>s+Number(e.dividend),0));
-    const pl=years.map(y=>earnings.filter(e=>String(e.year)===y).reduce((s,e)=>s+Number(e.profit),0));
-    const barOpts={scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:'#eef1f6'},ticks:{font:{size:9}}}},plugins:{legend:{display:false}}};
-    makeChart('dividendChart','bar',{labels,datasets:[{data:div.length?div:[0],backgroundColor:'#3568e8',borderRadius:6,maxBarThickness:34}]},barOpts);
-    makeChart('profitChart','bar',{labels,datasets:[{data:pl.length?pl:[0],backgroundColor:pl.map(v=>v<0?'#d95362':'#15966a'),borderRadius:6,maxBarThickness:34}]},barOpts);
+    const barOpts = {scales:{x:{grid:{display:false},ticks:{font:{size:10}}},y:{grid:{color:'#eef1f6'},ticks:{font:{size:9}}}},plugins:noLegend};
+    const dv = sumByYear(data.dividends,d=>d.amount);
+    makeChart('dividendChart','bar',{labels:dv.years.length?dv.years:['No data'],datasets:[{data:dv.years.length?dv.values:[0],backgroundColor:'#3568e8',borderRadius:6,maxBarThickness:34}]},barOpts);
+    const pl = sumByYear(data.sales,s=>saleProfit(s,v));
+    makeChart('profitChart','bar',{labels:pl.years.length?pl.years:['No data'],datasets:[{data:pl.years.length?pl.values:[0],backgroundColor:pl.values.map(x=>x<0?'#d95362':'#15966a'),borderRadius:6,maxBarThickness:34}]},barOpts);
 
-    const palette = ['#3568e8','#24a47a','#f0ad4e','#8b70d6','#e16d83','#55a9c7','#9aa7ba','#d17a3c','#6477c8'];
+    const com = companyItems(v);
     makeChart('companyBreakdownChart','doughnut',{
-      labels:groups.length?groups.map(g=>g.company):['No data'],
-      datasets:[{
-        data:groups.length?groups.map(g=>g.invested):[1],
-        backgroundColor:groups.length?groups.map((_,i)=>palette[i%palette.length]):['#dce2ec'],
-        borderWidth:0,hoverOffset:5
-      }]
-    },{cutout:'66%'});
+      labels:com.length?com.map(i=>i.name):['No data'],
+      datasets:[{data:com.length?com.map(i=>i.value):[1],backgroundColor:com.length?com.map(i=>i.color):['#dce2ec'],borderWidth:0,hoverOffset:5}]
+    },{cutout:'66%',plugins:noLegend});
 
-    const yearlyTotals = {};
-    holdings.forEach(h => yearlyTotals[String(h.year)] = (yearlyTotals[String(h.year)] || 0) + Number(h.invested));
-    const yearlyLabels = Object.keys(yearlyTotals).sort((a,b)=>Number(a)-Number(b));
+    const yi = sumByYear(data.purchases,p=>p.invested);
     makeChart('yearlyInvestmentChart','bar',{
-      labels:yearlyLabels.length?yearlyLabels:['No data'],
-      datasets:[{
-        label:'Total invested',
-        data:yearlyLabels.length?yearlyLabels.map(y=>yearlyTotals[y]):[0],
-        backgroundColor:'#3568e8',borderRadius:6,maxBarThickness:38
-      }]
+      labels:yi.years.length?yi.years:['No data'],
+      datasets:[{label:'Total invested',data:yi.years.length?yi.values:[0],backgroundColor:'#3568e8',borderRadius:6,maxBarThickness:38}]
     },barOpts);
   }
 
-  // ----- forms -----
-  const holdingPanel = document.getElementById('holdingForm');
-  const earnPanel = document.getElementById('earnForm');
-  const sellPanel = document.getElementById('sellForm');
-  const formMsg = document.getElementById('formMsg');
-  const earnMsg = document.getElementById('earnMsg');
-  const sellMsg = document.getElementById('sellMsg');
-  function showMsg(t){ formMsg.textContent = t; }
-  function showEarnMsg(t){ earnMsg.textContent = t; }
-  function showSellMsg(t){ sellMsg.textContent = t; }
-  function closePanels(){ [holdingPanel,earnPanel,sellPanel].forEach(p=>p.classList.remove('open')); showMsg(''); showEarnMsg(''); showSellMsg(''); }
-  document.getElementById('toggleForm').addEventListener('click',()=>{ const was=holdingPanel.classList.contains('open'); closePanels(); if(!was) holdingPanel.classList.add('open'); });
-  document.getElementById('cancelForm').addEventListener('click',closePanels);
-  document.getElementById('toggleEarn').addEventListener('click',()=>{ const was=earnPanel.classList.contains('open'); closePanels(); if(!was) earnPanel.classList.add('open'); });
-  document.getElementById('cancelEarn').addEventListener('click',closePanels);
-  document.getElementById('cancelSell').addEventListener('click',closePanels);
-
+  // ===== forms =====
+  const panels = {purchase:$('holdingForm'),dividend:$('earnForm'),sale:$('sellForm'),cash:$('cashForm')};
+  const msgEls = {purchase:$('formMsg'),dividend:$('earnMsg'),sale:$('sellMsg'),cash:$('cashMsg')};
+  const showMsg = (type,t)=>{ msgEls[type].textContent = t; };
+  let editing = null; // {type,id} while an existing record is being edited
+  let sellKey = null;
+  function closePanels(){
+    Object.values(panels).forEach(p=>p.classList.remove('open'));
+    Object.values(msgEls).forEach(m=>m.textContent='');
+    editing = null;
+  }
+  function showPanel(type){ panels[type].classList.add('open'); panels[type].scrollIntoView({behavior:'smooth',block:'center'}); }
   function numField(id){
-    const el = document.getElementById(id);
+    const el = $(id);
     if(el.validity && el.validity.badInput) return {el,bad:true};
     const raw = el.value.trim().replace(/,/g,'');
     return {el, raw, val: raw===''?NaN:Number(raw)};
   }
   // checks: [fieldId, label, min (null = no minimum), max (optional)]
   function readNums(checks,show){
-    const v = {};
+    const out = {};
     for(const [id,label,min,max] of checks){
       const f = numField(id);
       if(f.bad || !isFinite(f.val)){ show(label+': please enter a valid number (digits only, no letters).'); f.el.focus(); return null; }
       if(min!==null && f.val<min){ show(label+' must be '+min+' or more.'); f.el.focus(); return null; }
       if(max!==undefined && f.val>max){ show(label+' must be '+max+' or less.'); f.el.focus(); return null; }
-      v[id]=f.val;
+      out[id]=f.val;
     }
-    return v;
+    return out;
   }
-  function afterSave(){
-    document.getElementById('storageWarn').style.display = save() ? 'none' : 'block';
+  const blockedMsg = company => 'Not allowed: your sale of '+company+' would then have more shares than you held at that time. Edit or delete that sale first.';
+  function afterSave(scrollTo){
+    $('storageWarn').style.display = save() ? 'none' : 'block';
     render();
-  }
-
-  document.getElementById('addHoldingForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const form = e.target;
-    const companyEl = document.getElementById('company');
-    const sectorEl = document.getElementById('sector');
-    const company = companyEl.value.trim();
-    if(!company){ showMsg('Please enter the company name / code.'); companyEl.focus(); return; }
-    if(!sectorEl.value){ showMsg('Please select a sector.'); sectorEl.focus(); return; }
-    const v = readNums([['shares','Total shares',0],['invested','Total invested',0]],showMsg);
-    if(!v) return;
-    holdings.push({company, sector:sectorEl.value, shares:v.shares, invested:v.invested, year:currentYear}); // year is recorded automatically for the yearly chart
-    afterSave();
-    form.reset();
-    showMsg('');
-    holdingPanel.classList.remove('open');
-    document.getElementById('holdings').scrollIntoView({behavior:'smooth',block:'start'});
-  });
-
-  document.getElementById('addEarnForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const form = e.target;
-    const companyEl = document.getElementById('earnCompany');
-    const company = companyEl.value.trim();
-    if(!company){ showEarnMsg('Please enter the company name / code.'); companyEl.focus(); return; }
-    const v = readNums([['earnDividend','Dividend earned',0],['earnYear','Year',2000,2100]],showEarnMsg);
-    if(!v) return;
-    if(v.earnDividend<=0){ showEarnMsg('Enter a dividend amount greater than 0.'); document.getElementById('earnDividend').focus(); return; }
-    earnings.push({company, profit:0, dividend:v.earnDividend, year:v.earnYear});
-    afterSave();
-    form.reset();
-    document.getElementById('earnYear').value = currentYear;
     closePanels();
-    document.getElementById('overview').scrollIntoView({behavior:'smooth',block:'start'});
+    $(scrollTo).scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  const setText = (id,t)=>{ $(id).textContent = t; };
+
+  // --- purchases ---
+  function openPurchase(rec){
+    closePanels();
+    $('addHoldingForm').reset();
+    if(rec){
+      editing = {type:'purchase',id:rec.id};
+      $('company').value = rec.company; $('sector').value = rec.sector; $('shares').value = rec.shares; $('invested').value = rec.invested; $('year').value = rec.year;
+      setText('holdingTitle','Edit holding'); setText('holdingSubmit','Update Holding');
+    }else{
+      $('year').value = currentYear;
+      setText('holdingTitle','Add a holding'); setText('holdingSubmit','Save Holding');
+    }
+    showPanel('purchase');
+  }
+  $('toggleForm').addEventListener('click',()=>{ if(panels.purchase.classList.contains('open') && !editing) closePanels(); else openPurchase(null); });
+  $('cancelForm').addEventListener('click',closePanels);
+  $('addHoldingForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const msg = t=>showMsg('purchase',t);
+    const company = $('company').value.trim();
+    if(!company){ msg('Please enter the company name / code.'); $('company').focus(); return; }
+    if(!$('sector').value){ msg('Please select a sector.'); $('sector').focus(); return; }
+    const n = readNums([['shares','Total shares',0],['invested','Total invested',0],['year','Investment year',2000,2100]],msg);
+    if(!n) return;
+    if(n.shares<=0){ msg('Total shares must be greater than 0.'); $('shares').focus(); return; }
+    const rec = {company,sector:$('sector').value,shares:n.shares,invested:n.invested,year:n.year};
+    if(editing && editing.type==='purchase'){
+      const next = data.purchases.map(p=>p.id===editing.id?{...rec,id:p.id}:p);
+      const c = compute(next,data.sales);
+      if(c.error){ msg(blockedMsg(c.error.company)); return; }
+      data.purchases = next;
+      afterSave('recordsPanel');
+    }else{
+      data.purchases.push({id:nextId(),...rec});
+      afterSave('holdings');
+    }
   });
 
-  // ----- selling shares -----
-  const r6 = x => Math.round(x*1e6)/1e6;
-  let sellKey = null;
+  // --- dividends ---
+  function openDividend(rec){
+    closePanels();
+    $('addEarnForm').reset();
+    if(rec){
+      editing = {type:'dividend',id:rec.id};
+      $('earnCompany').value = rec.company; $('earnDividend').value = rec.amount; $('earnYear').value = rec.year;
+      setText('earnTitle','Edit dividend'); setText('earnSubmit','Update Dividend');
+    }else{
+      $('earnYear').value = currentYear;
+      setText('earnTitle','Add dividend'); setText('earnSubmit','Save Dividend');
+    }
+    showPanel('dividend');
+  }
+  $('toggleEarn').addEventListener('click',()=>{ if(panels.dividend.classList.contains('open') && !editing) closePanels(); else openDividend(null); });
+  $('cancelEarn').addEventListener('click',closePanels);
+  $('addEarnForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const msg = t=>showMsg('dividend',t);
+    const company = $('earnCompany').value.trim();
+    if(!company){ msg('Please enter the company name / code.'); $('earnCompany').focus(); return; }
+    const n = readNums([['earnDividend','Dividend earned',0],['earnYear','Year',2000,2100]],msg);
+    if(!n) return;
+    if(n.earnDividend<=0){ msg('Enter a dividend amount greater than 0.'); $('earnDividend').focus(); return; }
+    const rec = {company,amount:n.earnDividend,year:n.earnYear};
+    if(editing && editing.type==='dividend'){
+      data.dividends = data.dividends.map(d=>d.id===editing.id?{...rec,id:d.id}:d);
+      afterSave('recordsPanel');
+    }else{
+      data.dividends.push({id:nextId(),...rec});
+      afterSave('overview');
+    }
+  });
+
+  // --- cash ---
+  function openCash(rec){
+    closePanels();
+    $('cashFormEl').reset();
+    if(rec){
+      editing = {type:'cash',id:rec.id};
+      $('cashAmount').value = rec.amount; $('cashYear').value = rec.year;
+      setText('cashTitle','Edit cash'); setText('cashSubmit','Update Cash');
+    }else{
+      $('cashYear').value = currentYear;
+      setText('cashTitle','Add cash'); setText('cashSubmit','Save Cash');
+    }
+    showPanel('cash');
+  }
+  $('toggleCash').addEventListener('click',()=>{ if(panels.cash.classList.contains('open') && !editing) closePanels(); else openCash(null); });
+  $('cancelCash').addEventListener('click',closePanels);
+  $('cashFormEl').addEventListener('submit',e=>{
+    e.preventDefault();
+    const msg = t=>showMsg('cash',t);
+    const n = readNums([['cashAmount','Cash brought in',0],['cashYear','Year',2000,2100]],msg);
+    if(!n) return;
+    if(n.cashAmount<=0){ msg('Enter an amount greater than 0.'); $('cashAmount').focus(); return; }
+    const rec = {amount:n.cashAmount,year:n.cashYear};
+    if(editing && editing.type==='cash'){
+      data.cash = data.cash.map(c=>c.id===editing.id?{...rec,id:c.id}:c);
+      afterSave('recordsPanel');
+    }else{
+      data.cash.push({id:nextId(),...rec});
+      afterSave('overview');
+    }
+  });
+
+  // --- sales ---
   function openSell(company){
-    const g = groupHoldings().find(x=>x.company.toLowerCase()===String(company).toLowerCase());
+    const g = view().groups.find(x=>x.company.toLowerCase()===String(company).toLowerCase());
     if(!g) return;
     closePanels();
+    $('sellFormEl').reset();
     sellKey = g.company.toLowerCase();
-    document.getElementById('sellCompany').value = g.company;
-    document.getElementById('sellShares').value = '';
-    document.getElementById('sellReceived').value = '';
+    $('sellCompany').value = g.company;
+    $('sellYear').value = currentYear;
     const avg = g.shares>0 ? g.invested/g.shares : 0;
-    document.getElementById('sellInfo').textContent = 'You hold '+Number(g.shares).toLocaleString('en-LK')+' shares of '+g.company+' (average cost '+money(avg)+' per share).';
-    sellPanel.classList.add('open');
-    sellPanel.scrollIntoView({behavior:'smooth',block:'center'});
+    $('sellInfo').textContent = 'You hold '+Number(g.shares).toLocaleString('en-LK')+' shares of '+g.company+' (average cost '+money(avg)+' per share).';
+    setText('sellTitle','Sell shares'); setText('sellSubmit','Confirm Sale');
+    showPanel('sale');
   }
-  document.getElementById('holdingsBody').addEventListener('click',e=>{
+  function openSaleEdit(rec){
+    closePanels();
+    $('sellFormEl').reset();
+    editing = {type:'sale',id:rec.id};
+    sellKey = rec.company.toLowerCase();
+    $('sellCompany').value = rec.company; $('sellShares').value = rec.shares; $('sellReceived').value = rec.received; $('sellYear').value = rec.year;
+    $('sellInfo').textContent = 'Editing a sale of '+rec.company+'. The shares you held at the time of this sale are checked for you.';
+    setText('sellTitle','Edit sale'); setText('sellSubmit','Update Sale');
+    showPanel('sale');
+  }
+  $('holdingsBody').addEventListener('click',e=>{
     const btn = e.target.closest('.sell-btn');
     if(btn) openSell(btn.dataset.company);
   });
-  document.getElementById('sellFormEl').addEventListener('submit',e=>{
+  $('cancelSell').addEventListener('click',closePanels);
+  $('sellFormEl').addEventListener('submit',e=>{
     e.preventDefault();
-    const g = groupHoldings().find(x=>x.company.toLowerCase()===sellKey);
-    if(!g){ showSellMsg('This holding no longer exists.'); return; }
-    const v = readNums([['sellShares','Shares sold',0],['sellReceived','Total amount received',0]],showSellMsg);
-    if(!v) return;
-    if(v.sellShares<=0){ showSellMsg('Enter the number of shares you sold.'); document.getElementById('sellShares').focus(); return; }
-    if(v.sellShares>g.shares+1e-9){ showSellMsg('You only hold '+Number(g.shares).toLocaleString('en-LK')+' shares of '+g.company+'.'); document.getElementById('sellShares').focus(); return; }
-    const avg = g.invested/g.shares;
-    const profit = Math.round((v.sellReceived - avg*v.sellShares)*100)/100;
-    if(v.sellShares >= g.shares-1e-9){
-      holdings = holdings.filter(h=>h.company.toLowerCase()!==sellKey);
+    const msg = t=>showMsg('sale',t);
+    const n = readNums([['sellShares','Shares sold',0],['sellReceived','Total amount received',0],['sellYear','Year',2000,2100]],msg);
+    if(!n) return;
+    if(n.sellShares<=0){ msg('Enter the number of shares you sold.'); $('sellShares').focus(); return; }
+    if(editing && editing.type==='sale'){
+      const old = data.sales.find(s=>s.id===editing.id);
+      if(!old){ msg('This sale no longer exists.'); return; }
+      const next = data.sales.map(s=>s.id===old.id?{id:old.id,company:old.company,shares:n.sellShares,received:n.sellReceived,year:n.sellYear}:s);
+      if(compute(data.purchases,next).error){ msg('You did not hold that many shares of '+old.company+' when this sale was made.'); $('sellShares').focus(); return; }
+      data.sales = next;
+      afterSave('recordsPanel');
     }else{
-      const factor = (g.shares-v.sellShares)/g.shares;
-      holdings.forEach(h=>{ if(h.company.toLowerCase()===sellKey){ h.shares=r6(h.shares*factor); h.invested=r6(h.invested*factor); } });
+      const v = view();
+      const g = v.groups.find(x=>x.company.toLowerCase()===sellKey);
+      if(!g){ msg('This holding no longer exists.'); return; }
+      const cand = {id:nextId(),company:g.company,shares:n.sellShares,received:n.sellReceived,year:n.sellYear};
+      if(compute(data.purchases,[...data.sales,cand]).error){
+        nextSeq--; // the id was not used
+        msg('You only hold '+Number(g.shares).toLocaleString('en-LK')+' shares of '+g.company+'.'); $('sellShares').focus(); return;
+      }
+      data.sales.push(cand);
+      afterSave('holdings');
     }
-    if(profit!==0) earnings.push({company:g.company, profit, dividend:0, year:currentYear});
-    afterSave();
-    closePanels();
-    document.getElementById('holdings').scrollIntoView({behavior:'smooth',block:'start'});
   });
 
-  const goalInput = document.getElementById('goalAmount');
+  // ===== records: list, edit, delete =====
+  const TABS = [['purchase','Purchases','purchases','No purchases yet.'],['sale','Sales','sales','No sales yet.'],['dividend','Dividends','dividends','No dividends yet.'],['cash','Cash','cash','No cash entries yet.']];
+  let recTab = 'purchase', confirmDel = null;
+  function rowHtml(type,r,v){
+    const ids = `data-type="${type}" data-id="${r.id}"`;
+    let main, meta, amt;
+    if(type==='purchase'){
+      main = `${escapeHtml(r.company)} <span class="sector-tag">${escapeHtml(r.sector)}</span>`;
+      meta = `${r.year} · ${Number(r.shares).toLocaleString('en-LK')} shares`;
+      amt = money(r.invested);
+    }else if(type==='sale'){
+      const p = saleProfit(r,v);
+      main = escapeHtml(r.company);
+      meta = r.legacy ? `${r.year} · earlier profit / loss entry` : `${r.year} · ${Number(r.shares).toLocaleString('en-LK')} shares sold · received ${money(r.received)}`;
+      amt = `<span class="${p>0?'positive':p<0?'negative':''}">${p<0?'Loss ':'Profit '}${money(Math.abs(p))}</span>`;
+    }else if(type==='dividend'){
+      main = escapeHtml(r.company); meta = `${r.year} · dividend`; amt = money(r.amount);
+    }else{
+      main = 'Cash brought in'; meta = String(r.year); amt = money(r.amount);
+    }
+    const confirming = confirmDel && confirmDel.type===type && confirmDel.id===r.id;
+    const canEdit = !(type==='sale' && r.legacy);
+    const actions = confirming ? '' : `<div class="rec-actions">${canEdit?`<button type="button" class="btn btn-light btn-sm rec-edit" ${ids}>Edit</button>`:''}<button type="button" class="btn btn-danger btn-sm rec-del" ${ids}>Delete</button></div>`;
+    const confirm = confirming ? `<div class="rec-confirm">Delete this record?<button type="button" class="btn btn-danger btn-sm rec-yes" ${ids}>Yes, delete</button><button type="button" class="btn btn-light btn-sm rec-no" ${ids}>No</button></div>` : '';
+    return `<div class="rec-row"><div class="rec-main">${main}</div><div class="rec-meta">${meta}</div><div class="rec-amt">${amt}</div>${actions}${confirm}</div>`;
+  }
+  function renderRecords(v){
+    v = v || view();
+    $('recTabs').innerHTML = TABS.map(([t,l,k])=>`<button type="button" class="rec-tab${t===recTab?' active':''}" data-tab="${t}">${l} (${data[k].length})</button>`).join('');
+    const tab = TABS.find(x=>x[0]===recTab);
+    const list = [...data[tab[2]]].sort((a,b)=>b.id-a.id);
+    $('recList').innerHTML = list.length ? list.map(r=>rowHtml(recTab,r,v)).join('') : `<div class="empty-row">${tab[3]}</div>`;
+  }
+  const KEYS = {purchase:'purchases',sale:'sales',dividend:'dividends',cash:'cash'};
+  $('recTabs').addEventListener('click',e=>{
+    const b = e.target.closest('.rec-tab'); if(!b) return;
+    recTab = b.dataset.tab; confirmDel = null; $('recMsg').textContent = ''; renderRecords();
+  });
+  $('recList').addEventListener('click',e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    const type = b.dataset.type, id = Number(b.dataset.id);
+    if(b.classList.contains('rec-edit')){
+      const rec = data[KEYS[type]].find(r=>r.id===id); if(!rec) return;
+      $('recMsg').textContent = '';
+      if(type==='purchase') openPurchase(rec); else if(type==='sale') openSaleEdit(rec); else if(type==='dividend') openDividend(rec); else openCash(rec);
+    }else if(b.classList.contains('rec-del')){
+      confirmDel = {type,id}; $('recMsg').textContent = ''; renderRecords();
+    }else if(b.classList.contains('rec-no')){
+      confirmDel = null; renderRecords();
+    }else if(b.classList.contains('rec-yes')){
+      confirmDel = null;
+      if(type==='purchase'){
+        const next = data.purchases.filter(p=>p.id!==id);
+        const c = compute(next,data.sales);
+        if(c.error){ $('recMsg').textContent = 'Cannot delete this purchase: your sale of '+c.error.company+' would then have more shares than you held. Edit or delete that sale first.'; renderRecords(); return; }
+        data.purchases = next;
+      }else{
+        data[KEYS[type]] = data[KEYS[type]].filter(r=>r.id!==id);
+      }
+      $('recMsg').textContent = '';
+      $('storageWarn').style.display = save() ? 'none' : 'block';
+      render();
+    }
+  });
+
+  // ===== investment goal =====
+  const goalInput = $('goalAmount');
   goalInput.value = storeGet('equityview_goal') || '';
-  function updateGoal(){
+  const RING = 326.73;
+  function updateGoal(v){
+    v = v || view();
     const goal = Number(goalInput.value || 0);
-    const invested = holdings.reduce((sum,h)=>sum+Number(h.invested),0);
+    const invested = getTotals(v).invested;
     const pct = goal>0 ? Math.min(100, invested/goal*100) : 0;
-    document.getElementById('goalProgressBar').style.width = pct + '%';
-    document.getElementById('goalProgressText').textContent = goal>0 ? pct.toFixed(1)+'%' : 'Set a goal to begin';
-    document.getElementById('goalRemaining').textContent = goal>0
-      ? (invested>=goal ? 'Congratulations! You have reached your investment goal.' : money(goal-invested)+' remaining to reach your goal.')
-      : 'Your progress will appear here.';
+    const done = goal>0 && invested>=goal;
+    $('goalProgressBar').style.width = pct + '%';
+    $('goalRingFg').style.strokeDashoffset = RING*(1-pct/100);
+    $('goalRing').classList.toggle('done',done);
+    $('goalBar').classList.toggle('done',done);
+    $('goalProgressText').textContent = goal>0 ? pct.toFixed(1)+'%' : '0%';
+    $('goalInvested').textContent = money(invested);
+    $('goalTarget').textContent = goal>0 ? money(goal) : '—';
+    $('goalLeft').textContent = goal>0 ? money(Math.max(0,goal-invested)) : '—';
+    $('goalRemaining').textContent = goal>0
+      ? (done ? 'Congratulations! You have reached your investment goal.' : money(goal-invested)+' remaining to reach your goal.')
+      : 'Enter a target to see your progress.';
   }
   goalInput.addEventListener('input',()=>{
     storeSet('equityview_goal',goalInput.value);
     updateGoal();
   });
-  document.getElementById('downloadReport').addEventListener('click',()=>{
+
+  // ===== PDF report =====
+  $('downloadReport').addEventListener('click',()=>{
     if(!window.jspdf){alert('PDF tool could not load. Please check your internet connection and try again.');return;}
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
-    const t = getTotals();
+    const v = view(), t = getTotals(v);
     doc.setFontSize(20); doc.text('EquityView Portfolio Report',14,20);
     doc.setFontSize(10); doc.text('Generated: '+new Date().toLocaleDateString(),14,29);
     doc.setFontSize(12); doc.text('Investment Overview',14,43);
     doc.setFontSize(10);
-    doc.text('Total Investment: '+money(t.invested),14,53);
-    doc.text('Total Earn (profits + dividends): '+money(t.earn),14,61);
-    doc.text('Total Loss: '+money(t.loss),14,69);
-    doc.text('Total Dividend Earned: '+money(t.dividends),14,77);
-    doc.text('Total Companies: '+companyCount(),14,85);
-    doc.setFontSize(12); doc.text('My Holdings',14,99);
-    let y=109;
+    doc.text('Total Cash Brought In (CSE): '+money(t.cash),14,53);
+    doc.text('Total Investment: '+money(t.invested),14,61);
+    doc.text('Total Earn (profits + dividends): '+money(t.earn),14,69);
+    doc.text('Total Loss: '+money(t.loss),14,77);
+    doc.text('Total Dividend Earned: '+money(t.dividends),14,85);
+    doc.text('Total Companies: '+v.groups.length,14,93);
+    doc.setFontSize(12); doc.text('My Holdings',14,107);
+    let y = 117;
     doc.setFontSize(9);
     doc.text('Company',14,y); doc.text('Sector',65,y); doc.text('Shares',115,y); doc.text('Invested (Rs.)',150,y);
     y+=7; doc.line(14,y-4,196,y-4);
-    groupHoldings().forEach(h=>{
+    v.groups.forEach(h=>{
       if(y>275){doc.addPage();y=20;}
       doc.text(String(h.company).slice(0,24),14,y);
       doc.text(String(h.sector).slice(0,22),65,y);
@@ -548,8 +812,10 @@
     });
     doc.save('EquityView-Portfolio-Report.pdf');
   });
-  (function(){ try{ localStorage.setItem('equityview_test','1'); localStorage.removeItem('equityview_test'); }catch(e){ document.getElementById('storageWarn').style.display='block'; } })();
+
+  (function(){ try{ localStorage.setItem('equityview_test','1'); localStorage.removeItem('equityview_test'); }catch(e){ $('storageWarn').style.display='block'; } })();
   render();
 </script>
 </body>
 </html>
+
