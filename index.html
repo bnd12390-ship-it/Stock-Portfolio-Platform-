@@ -7,6 +7,7 @@
   <title>EquityView | Investor Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="(function(){var f=document.createElement('script');f.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';f.onload=function(){if(window.updateCharts)updateCharts();};document.head.appendChild(f);})()"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
   <style>
     :root{
       --bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#758096;
@@ -260,9 +261,28 @@
     .goal-stats{grid-template-columns:1fr;gap:6px}
     .goal-stat{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px}
     .goal-stat strong{margin-top:0;white-space:nowrap;overflow-wrap:normal;font-size:14px}
+    .gate{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#03225c,#0147ae);display:flex;align-items:center;justify-content:center;padding:16px}
+.gate[hidden]{display:none}
+.gate-card{background:#fff;border-radius:22px;width:min(400px,100%);padding:30px 26px;text-align:center;box-shadow:0 24px 60px rgba(3,34,92,.4)}
+.gate-logo{width:150px;max-width:70%;margin:0 auto 14px;display:block}
+.gate-card h2{margin:0 0 8px;color:var(--navy);font-size:22px}
+.gate-card p{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.6}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #cfd8e6;background:#fff;color:#172033;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+.gbtn:hover{background:#f4f8ff}
+.gbtn b{font-size:18px;color:#4285f4}
+.gate-msg{color:var(--red);font-size:13px;margin-top:14px;min-height:16px}
   </style>
 </head>
 <body>
+  <div class="gate" id="authGate">
+  <div class="gate-card">
+    <img class="gate-logo" src="logo.png" alt="EquityView" onerror="this.style.display='none'">
+    <h2>Welcome to EquityView</h2>
+    <p>Sign in to see your own portfolio on any device. Your data stays private to your account.</p>
+    <button class="gbtn" id="googleBtn" type="button"><b>G</b>Continue with Google</button>
+    <div class="gate-msg" id="gateMsg" role="alert"></div>
+  </div>
+</div>
 <div class="app">
   <aside>
     <div class="brand">
@@ -284,7 +304,7 @@
   <main>
     <header class="topbar">
       <div><div class="eyebrow">Investor workspace</div><h1>Dashboard</h1></div>
-      <div class="top-actions"><button class="calm-btn" id="calmBtn" type="button"><span class="calm-dot"></span>Calm</button><div class="date-pill" id="today"></div><div class="avatar" id="topInitials">JD</div></div>
+      <div class="top-actions"><button class="calm-btn" id="calmBtn" type="button"><span class="calm-dot"></span>Calm</button><div class="date-pill" id="today"></div><div class="avatar" id="topInitials">JD</div><button class="calm-btn" id="logoutBtn" type="button">Log out</button></div>
     </header>
  
     <section class="profile-strip" id="profile">
@@ -548,7 +568,15 @@
     return migrateLegacy();
   }
   let data = loadData();
-  function save(){ return storeSet('equityview_v2', JSON.stringify(data)); }
+  let UID = '', saveTimer = 0;
+function save(){ if(UID){ cloudSave(); return true; } return storeSet('equityview_v2', JSON.stringify(data)); }
+function cloudSave(){ if(!UID) return; clearTimeout(saveTimer); saveTimer = setTimeout(cloudPush,600); }
+async function cloudPush(){
+  const r = await sb.from('portfolios').upsert({user_id:UID,data:data,goal:goalInput.value||'',profit_goal:pgInput.value||'',updated_at:new Date().toISOString()});
+  const w = $('storageWarn');
+  if(r.error){ w.textContent = 'Could not save to your account. Check your internet connection.'; w.style.display = 'block'; }
+  else w.style.display = 'none';
+}
   if(!storeGet('equityview_v2') && (data.purchases.length||data.sales.length||data.dividends.length||data.cash.length)) save();
  
   // Average-cost method, in the order entries were made. Also detects sales that would not have enough shares.
@@ -989,7 +1017,7 @@
     profit:{key:'equityview_profit_goal',input:'pgAmount',ring:'pgRing',fg:'pgRingFg',txt:'pgProgressText',bar:'pgBar',fill:'pgProgressBar',now:'pgNow',target:'pgTarget',left:'pgLeft',msg:'pgMsg',empty:'Enter a profit target to see your progress.',done:'Congratulations! You have reached your profit goal.',more:'remaining to reach your profit goal.',signed:true}
   };
   const goalInput = $('goalAmount'), pgInput = $('pgAmount');
-  Object.values(GOALS).forEach(g=>{ const el = $(g.input); el.value = storeGet(g.key) || ''; el.addEventListener('input',()=>{ storeSet(g.key,el.value); updateGoal(); }); });
+  Object.values(GOALS).forEach(g=>{ const el = $(g.input); el.value = storeGet(g.key) || ''; el.addEventListener('input',()=>{ storeSet(g.key,el.value); cloudSave(); updateGoal(); }); });
   function drawGoal(c,goal,current){
     const pct = goal>0 ? Math.min(100, Math.max(0,current)/goal*100) : 0;
     const done = goal>0 && current>=goal;
@@ -1646,7 +1674,45 @@ SING|Standard Capital`.trim().split('\n').forEach(l=>{ const p=l.split('|'); CSE
   })();
  
   (function(){ try{ localStorage.setItem('equityview_test','1'); localStorage.removeItem('equityview_test'); }catch(e){ $('storageWarn').style.display='block'; } })();
+  // ===== login (Supabase + Google) =====
+const sb = window.supabase ? window.supabase.createClient('https://knbkxviaognjvzpnrhag.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtuYmt4dmlhb2duanZ6cG5yaGFnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTk1NDEsImV4cCI6MjExMjU3NTU0MX0.dgjikPWQPoKK0kJUf95C2YIhZavOOT-0E0v1ggsneY8') : null;
+const gateMsg = t => { $('gateMsg').textContent = t; };
+let entered = false;
+async function enter(user){
+  if(entered) return; entered = true;
+  const name = (user.user_metadata && (user.user_metadata.full_name || user.user_metadata.name)) || user.email || 'Investor';
+  const ini = name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  $('investorName').textContent = name; $('topInitials').textContent = ini; $('profileInitials').textContent = ini;
+  const r = await sb.from('portfolios').select('data,goal,profit_goal').eq('user_id',user.id).maybeSingle();
+  if(r.error){ entered = false; gateMsg('Could not load your data. Check your internet and refresh the page.'); $('authGate').hidden = false; return; }
+  if(r.data){
+    data = sanitize(r.data.data);
+    goalInput.value = r.data.goal || ''; pgInput.value = r.data.profit_goal || '';
+    UID = user.id;
+  }else{
+    const has = data.purchases.length || data.sales.length || data.dividends.length || data.cash.length;
+    if(has && confirm('We found data saved in this browser. Upload it to your account?')){
+      UID = user.id; cloudSave();
+      try{ localStorage.removeItem('equityview_v2'); }catch(e){}
+    }else{
+      data = sanitize({}); goalInput.value = ''; pgInput.value = ''; UID = user.id; cloudSave();
+    }
+  }
+  $('authGate').hidden = true;
   render();
+}
+async function startAuth(){
+  if(!sb){ gateMsg('Login could not load. Check your internet connection and refresh.'); return; }
+  const s = await sb.auth.getSession();
+  if(s.data && s.data.session) await enter(s.data.session.user);
+}
+$('googleBtn').addEventListener('click',async()=>{
+  if(!sb) return;
+  const r = await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
+  if(r.error) gateMsg(r.error.message);
+});
+$('logoutBtn').addEventListener('click',async()=>{ if(sb) await sb.auth.signOut(); location.reload(); });
+startAuth();
 </script>
 </body>
 </html>
